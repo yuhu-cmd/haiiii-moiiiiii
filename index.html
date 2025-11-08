@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ucapan Cinta ❤️</title>
+<style>
+  body {
+    background-color: #ffe6ea;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    color: #d63384;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  .box {
+    background: white;
+    display: inline-block;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    max-width: 400px;
+    margin-top: 50px;
+    position: relative;
+    z-index: 1;
+  }
+
+  h1 {
+    color: #ff4d6d;
+  }
+
+  p {
+    font-size: 18px;
+    margin: 15px 0;
+    white-space: pre-line;
+  }
+
+  input, button {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 1px solid #d63384;
+    margin-top: 10px;
+  }
+
+  #hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    color: #ff4d6d;
+    animation: float 4s linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-800px) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h1>💌 Ungkapan Cinta 💌</h1>
+  <p>Masukkan nama orang yang kamu suka:</p>
+  <input type="text" id="nama" placeholder="Nama...">
+  <br>
+  <button onclick="mulaiUcapan()">Kirim Ucapan ❤️</button>
+  <p id="pesan"></p>
+</div>
+
+<div id="hearts"></div>
+
+<audio id="musik" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" loop></audio>
+
+<script>
+function mulaiUcapan() {
+  const nama = document.getElementById("nama").value || "Kamu";
+  const teks = [
+    `Hai ${nama}...`,
+    "Ada sesuatu yang ingin aku sampaikan...",
+    "Setiap kali aku melihatmu, hatiku berdebar lebih cepat.",
+    "Setiap senyummu membuat hariku lebih indah.",
+    "Dan setiap kata darimu terasa begitu berarti.",
+    "Aku sadar satu hal...",
+    `Aku mencintaimu ❤️ ${nama}`,
+    "Selamanya..."
+  ];
+
+  document.getElementById("pesan").innerHTML = "";
+  document.getElementById("musik").play();
+
+  let i = 0;
+  function tampilkan() {
+    if(i < teks.length){
+      document.getElementById("pesan").innerHTML += teks[i] + "\n\n";
+      i++;
+      setTimeout(tampilkan, 2500);
+    }
+  }
+  tampilkan();
+
+  // Mulai animasi hati
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random()*30) + "px";
+    heart.innerHTML = "❤️";
+    document.getElementById("hearts").appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
